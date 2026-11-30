@@ -21,10 +21,11 @@ int find(char str[])
         case 0:
             if (str[i] == 'a') status = 1;
             break;
-        case 1:
-            if (str[i] == 'b') status = 2;
-            else status = 0; // BUG: if str[i]=='a', resets to 0 instead of staying at 1! (e.g. "aabc")
-            break;
+       case 1:
+    if (str[i] == 'b') status = 2;
+    else if (str[i] == 'a') status = 1;
+    else status = 0;
+    break;
         case 2:
             if (str[i] == 'c') return i - 1;
             else if (str[i] == 'a') status = 1;
